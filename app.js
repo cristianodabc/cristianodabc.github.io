@@ -322,7 +322,7 @@
     services: { d: 'line of work', run: () => ['1. Software development', '2. Financial & event-driven systems', '3. Cloud & infrastructure'] },
     stack: { d: 'main tools', run: () => ['[:elixir, :phoenix_liveview, :postgresql, :docker, :terraform, :google_cloud]', 'Ruby and Python too, but only where I can review the code well.'] },
     approach: { d: 'how the work is done', run: () => ['[:simple, :reliable, :transparent, :built_to_last, :async_by_default]'] },
-    ai: { d: 'how AI is used', run: () => ['AI writes much of the code. I own every line that ships.', 'plan -> build -> verify -> my review -> gate -> ship -> learn'] },
+    ai: { d: 'how AI is used', run: () => ['AI writes much of the code. I own every line that ships.', 'plan -> build -> verify -> gate -> my review -> ship -> learn'] },
     time: { d: 'local times and overlap', run: () => ZONES.map(([n, z], i) => n.padEnd(13) + clock(z) + (i ? '  ' + overlap(z) + ' h overlap with my 09-18' : '  working 09-18')) },
     contact: { d: 'how to reach me', run: () => ['pegasustec.dev@pm.me', 'github.com/cristianodabc', 'linkedin.com/in/ccarvalho-dev'] },
     goto: { d: 'jump to a section', args: SECTIONS, run: ([a]) => {
