@@ -232,8 +232,7 @@ footer p { font-size: 12px; }
 .detail > p:nth-child(2) { max-width: 620px; color: var(--muted); }
 
 /* Ecosystem */
-.eco-label { margin-top: clamp(48px, 6vw, 80px); font-size: 12px; color: var(--accent); }
-.tabs { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 16px; border-bottom: 1px solid var(--line); }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: clamp(48px, 6vw, 80px); border-bottom: 1px solid var(--line); }
 .tab { font-family: var(--mono); font-size: 12px; min-height: 34px; padding: 0; margin-bottom: -1px; cursor: pointer; background: transparent; border: 0; border-bottom: 1px solid transparent; color: var(--muted); }
 .tab:hover { opacity: .75; }
 .tab[aria-selected="true"] { color: var(--on); border-bottom-color: var(--on); }
