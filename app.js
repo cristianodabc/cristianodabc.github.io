@@ -251,23 +251,6 @@
   setInterval(renderTz, 60000);
 })();
 
-/* AI workflow: highlight the selected step (My review by default) */
-(function () {
-  const section = document.getElementById('ai');
-  if (!section) return;
-  const nodes = section.querySelectorAll('.aiflow-node');
-  const cards = section.querySelectorAll('.aistep');
-  const select = (i) => {
-    nodes.forEach((n) => { const on = n.dataset.step === i; n.classList.toggle('active', on); n.setAttribute('aria-pressed', String(on)); });
-    cards.forEach((c) => c.classList.toggle('active', c.dataset.step === i));
-  };
-  section.addEventListener('click', (e) => {
-    if (e.target.closest('a')) return;
-    const el = e.target.closest('[data-step]');
-    if (el) select(el.dataset.step);
-  });
-})();
-
 /* Terminal easter egg: a fixed command table, never evaluated */
 (function () {
   const dlg = document.getElementById('iex');
@@ -275,7 +258,7 @@
   const out = document.getElementById('iex-out'), input = document.getElementById('iex-in');
   const prompt = document.getElementById('iex-prompt'), form = document.getElementById('iex-form');
   const LINKS = { github: 'https://github.com/cristianodabc', linkedin: 'https://www.linkedin.com/in/ccarvalho-dev/', resume: 'assets/cristiano-carvalho-resume.pdf', email: 'mailto:pegasustec.dev@pm.me' };
-  const SECTIONS = ['services', 'technologies', 'approach', 'ai', 'contact'];
+  const SECTIONS = ['services', 'technologies', 'approach', 'contact'];
   const THEMES = ['auto', 'light', 'dark'];
   const ZONES = [['Ponta Grossa', 'America/Sao_Paulo'], ['California', 'America/Los_Angeles'], ['New York', 'America/New_York'], ['London', 'Europe/London'], ['Berlin', 'Europe/Berlin']];
   const offset = (zone) => {
@@ -341,7 +324,7 @@
       if (!b) return ['usage: theme ' + THEMES.join('|')];
       b.click(); return ['theme set to ' + a];
     } },
-    keys: { d: 'vim keys for the whole page', run: () => ['j / k      scroll down / up', 'd / u      half page down / up', 'gg / G     top / bottom', '} / {      next / previous section', 'h / l      previous / next step in the AI workflow', ': or `     open this terminal', '?          show these keys'] },
+    keys: { d: 'vim keys for the whole page', run: () => ['j / k      scroll down / up', 'd / u      half page down / up', 'gg / G     top / bottom', '} / {      next / previous section', ': or `     open this terminal', '?          show these keys'] },
     history: { d: 'commands so far', run: () => hist.map((h, i) => (i + 1) + '  ' + h) },
     clear: { d: 'clear the screen', run: () => { banner(); } },
     exit: { d: 'close', run: () => { dlg.close(); } }
@@ -435,7 +418,7 @@
 
 /* Vim-style keys for the whole page; ? lists them in the terminal */
 (function () {
-  const ids = ['top', 'services', 'technologies', 'approach', 'ai', 'contact'];
+  const ids = ['top', 'services', 'technologies', 'approach', 'contact'];
   const sections = () => ids.map((id) => document.getElementById(id)).filter(Boolean);
   const NAV = 72;
   const startOf = (el) => el.getBoundingClientRect().top - NAV + scrollY;
@@ -446,14 +429,6 @@
     if (d < 0 && s[k].getBoundingClientRect().top < NAV - 8) i = k;
     i = Math.min(Math.max(i, 0), s.length - 1);
     scrollTo({ top: i === 0 ? 0 : startOf(s[i]) + 1 });
-  };
-  const step = (d) => {
-    const ai = document.getElementById('ai'); if (!ai) return false;
-    const r = ai.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return false;
-    const nodes = Array.from(ai.querySelectorAll('.aiflow-node')), i = nodes.findIndex((n) => n.classList.contains('active'));
-    const j = Math.min(Math.max(i + d, 0), nodes.length - 1);
-    if (nodes[j]) nodes[j].click();
-    return true;
   };
   const hint = document.getElementById('keyhint');
   if (hint) hint.addEventListener('click', () => document.dispatchEvent(new CustomEvent('iex-open', { detail: 'keys' })));
@@ -472,8 +447,6 @@
     else if (k === 'G') scrollTo({ top: document.documentElement.scrollHeight });
     else if (k === '}') jump(1);
     else if (k === '{') jump(-1);
-    else if (k === 'h') handled = step(-1);
-    else if (k === 'l') handled = step(1);
     else if (k === ':') document.dispatchEvent(new CustomEvent('iex-open'));
     else if (k === '?') document.dispatchEvent(new CustomEvent('iex-open', { detail: 'keys' }));
     else if (k === 'g') { pending = 'g'; timer = setTimeout(() => { pending = ''; }, 800); }

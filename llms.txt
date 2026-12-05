@@ -13,7 +13,6 @@ Pegasustec is the independent, B2B consultancy of Cristiano Carvalho, based in P
 ## How the work is done
 
 - [Approach](https://pegasustec.dev/#approach): simple, reliable, transparent, built to last, and asynchronous by default: work can be done from anywhere, and hours are flexible for live calls.
-- [How AI is used](https://pegasustec.dev/#ai): agents write much of the code and the human owns every line that ships. Plan, build, verify, automated gate, my review of the draft pull request, ship, learn. Client code and data go to an AI model provider only with the client's agreement, and the provider is named before work starts. Client code is not used to train models by default.
 
 ## Contact
 
