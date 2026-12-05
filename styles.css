@@ -371,6 +371,10 @@ footer p { font-size: 12px; }
 .inline-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--input-line); text-underline-offset: 3px; }
 .inline-link:hover { text-decoration-color: currentColor; }
 .aistep.active .inline-link { color: inherit; }
+.aistep .checkpoint { margin-top: auto; padding-top: 14px; font-size: 13px; }
+.aistep .checkpoint strong { font-weight: 500; }
+.stackline + .stackline { margin-top: 12px; padding-top: 0; border-top: 0; }
+.stackline.footnote { font-size: 13px; }
 @media (max-width: 640px) { .aiflow { display: none; } .aisteps { margin-top: 28px; } }
 .inline-link { white-space: nowrap; }
 .aiflow-node { font: inherit; font-size: 14px; font-weight: 500; text-align: left; color: var(--ink); background: transparent; cursor: pointer; }
