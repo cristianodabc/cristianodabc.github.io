@@ -127,7 +127,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 
 /* Contact + footer */
 .band { background: var(--band-bg); color: var(--band-ink); }
-.contact .wrap { padding-top: clamp(56px, 7vw, 104px); padding-bottom: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "head steps" "map compose" "avail avail"; gap: 56px 80px; align-items: stretch; }
+.contact .wrap { padding-top: clamp(56px, 7vw, 104px); padding-bottom: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "head compose" "steps compose" "avail avail"; gap: 56px 80px; align-items: stretch; }
 .contact-head { grid-area: head; }
 .contact-steps { grid-area: steps; align-self: start; border-top: 1px solid var(--band-ink); }
 .contact-avail { grid-area: avail; }
@@ -149,11 +149,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .tz-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 14px; font-size: 11px; color: var(--band-muted); }
 .tz-key { display: inline-flex; align-items: center; gap: 8px; }
 .tz-key i { width: 16px; flex: 0 0 16px; }
-.map { grid-area: map; margin: 0; display: flex; flex-direction: column; min-width: 0; }
-.map-frame { position: relative; flex: 1 0 auto; aspect-ratio: 4 / 3; border: 1px solid var(--band-line); border-radius: 6px; overflow: hidden; }
-.map-frame::after { content: ""; position: absolute; inset: 0; background: var(--band-bg); mix-blend-mode: color; pointer-events: none; }
-.map-note { margin-top: 12px; font-size: 11px; color: var(--band-muted); }
-.map iframe { position: absolute; top: -130px; left: 0; width: 100%; height: calc(100% + 130px); border: 0; filter: grayscale(1) invert(.86) brightness(.8) contrast(.9); }
 footer { border-top: 1px solid var(--band-line); }
 footer .wrap { padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; }
 footer .brand .mark { color: var(--band-ink); }
@@ -380,7 +375,7 @@ footer p { font-size: 12px; }
 .compose-status { flex: 1 1 200px; font-size: 11px; color: var(--band-muted); }
 .compose-status.err { color: #e06c75; }
 .step > .mono:first-child { color: var(--green); opacity: 1; }
-@media (max-width: 900px) { .contact .wrap { grid-template-columns: 1fr; grid-template-areas: "head" "steps" "map" "compose" "avail"; gap: 40px; } .map-frame { min-height: 260px; aspect-ratio: 4 / 3; flex: 0 0 auto; } }
+@media (max-width: 900px) { .contact .wrap { grid-template-columns: 1fr; grid-template-areas: "head" "steps" "compose" "avail"; gap: 40px; } }
 .compose { transition: border-color .2s; }
 .compose:focus-within { border-color: var(--band-muted); }
 .steps-next { list-style: none; margin: 0; padding: 0; }
